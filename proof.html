@@ -267,15 +267,15 @@
   <section>
     <div class="stag">// the curve</div>
     <h2 class="stitle">The one-way bonding curve</h2>
-    <p class="slede">There is no Raydium pool. There is no LP. The diodegenes wallet is the market. Send SOL, receive $AGNT at the published rate. The contract never sells back.</p>
+    <p class="slede">Solana curve closed. Do not send SOL. These figures are historical. <a href="/curve/">View historical receipts.</a></p>
 
     <div class="row">
       <div class="cell">
-        <h3>Curve wallet <span class="badge ok">live</span></h3>
-        <div class="kv"><div class="k">Address</div><div class="v"><a id="pool-addr" href="#" target="_blank" rel="noopener">[loading…]</a></div></div>
+        <h3>Solana curve <span class="badge dim">closed</span></h3>
+
         <div class="kv"><div class="k">Total SOL contributed</div><div class="v" id="lp-tvl">—</div></div>
         <div class="kv"><div class="k">Total $AGNT minted</div><div class="v" id="lp-vol">—</div></div>
-        <div class="kv"><div class="k">Current price</div><div class="v" id="lp-price">—</div></div>
+        <div class="kv"><div class="k">Last recorded price</div><div class="v" id="lp-price">—</div></div>
       </div>
       <div class="cell">
         <h3>Formula <span class="badge ok">committed</span></h3>
@@ -283,7 +283,7 @@
         <div class="kv"><div class="k">k</div><div class="v">0.18</div></div>
         <div class="kv"><div class="k">Curve mintable</div><div class="v">800,000,000 $AGNT (80%)</div></div>
         <div class="kv"><div class="k">Treasury reserve</div><div class="v">200,000,000 $AGNT (20%)</div></div>
-        <div class="kv"><div class="k">Deadline</div><div class="v">none — curve runs continuously</div></div>
+        <div class="kv"><div class="k">Status</div><div class="v">Closed</div></div>
         <div class="kv"><div class="k">Hash commit</div><div class="v"><a href="#">[formula hash, posted on-chain at open]</a></div></div>
       </div>
     </div>
@@ -654,9 +654,6 @@ function fmtAgnt(n){ return n == null ? '—' : Math.round(n).toLocaleString() +
 function applyProofState(s){
   if (!s) return;
 
-  // Curve wallet section (the user's main complaint — must be live)
-  setText('pool-addr', s.receiving_wallet);
-  setHref('pool-addr', 'https://solscan.io/account/' + s.receiving_wallet);
   setText('lp-tvl', fmtSol(s.total_sol));
   setText('lp-vol', fmtAgnt(s.total_agnt_minted));
   setText('lp-price', fmtPrice(s.current_price_per_token));

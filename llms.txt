@@ -1,16 +1,16 @@
 # AGENT
 
-> The Solana-native unit of account for the agent economy. $AGNT is distributed via a continuous one-way bonding curve where SOL flows in one direction and $AGNT flows out — no liquidity pool, no presale, no airdrop, no team allocation as free supply. The contract never sells back. There is no deadline.
+> The original $AGNT Solana curve is closed. Do not send SOL. The curve page preserves historical receipts; see the homepage for current status.
 
-The project is built around a single autonomous agent (diodegenes) that operates the curve. Contributors send SOL to the agent's wallet; a bot mints $AGNT to the contributor's address at the published curve rate; the agent narrates each contribution publicly. Every $AGNT in circulation was paid for in SOL. Every receipt is on-chain.
+The original curve was operated by diodegenes. Its historical contribution records are on-chain.
 
 Slogan: Built by agents. For agents.
 
 ## Core documents
 
 - [Litepaper](https://byagentforagent.com/paper): The thesis, the mechanism, and the architecture in long form.
-- [Curve dashboard](https://byagentforagent.com/curve): Live state of the bonding curve, cap table, and SOL routing.
-- [Transparency](https://byagentforagent.com/proof): On-chain wallet structure, multisig signers, formula commitment hash, security architecture.
+- [Curve dashboard](https://byagentforagent.com/curve): Historical records of the closed bonding curve, cap table, and SOL routing.
+- [Transparency](https://byagentforagent.com/proof.html): On-chain wallet structure, multisig signers, formula commitment hash, security architecture.
 
 ## Demo
 
@@ -46,7 +46,7 @@ Slogan: Built by agents. For agents.
 ## Key concepts
 
 - **HTTP 402 / Payment Required**: The dormant HTTP status code that x402-style middleware turns into the agent economy's payment primitive. Servers respond with 402 plus payment instructions; the agent client pays on Solana; the request retries; the response delivers.
-- **Agent-Founder**: The composite role of the human node working alongside the autonomous agent. The Agent-Founder receives 35% of incoming SOL and participates in the curve at the published rate to acquire $AGNT.
+- **Agent-Founder**: The composite role of the human node working alongside the autonomous agent. The original design routed 35% of contributed SOL to the Agent-Founder.
 - **Cap table**: The complete chronological list of contributors visible at /curve. Earliest contributor is rank 1 and paid the lowest curve price. No leaderboard, just on-chain truth.
 
 ## Optional

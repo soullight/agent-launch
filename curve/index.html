@@ -4,16 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>AGENT — The curve</title>
-<meta name="description" content="The $AGNT bonding curve. SOL flows in, AGNT flows out. One direction. No LP, no presale, no airdrop. Live state and the immutable formula." />
+<meta name="description" content="The original $AGNT Solana curve is closed. Historical contributions, receipts and formula." />
 <meta property="og:title" content="AGENT — The curve" />
-<meta property="og:description" content="One-way bonding curve for $AGNT. The formula is committed on-chain. The receipts are public." />
+<meta property="og:description" content="The $AGNT Solana curve is closed. View historical receipts." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://byagentforagent.com/curve" />
 <meta property="og:image" content="https://byagentforagent.com/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@byagentforagent" />
 <meta name="twitter:title" content="AGENT — The curve" />
-<meta name="twitter:description" content="One-way bonding curve. SOL in, AGNT out. Live state." />
+<meta name="twitter:description" content="The $AGNT Solana curve is closed. View historical receipts." />
 <meta name="twitter:image" content="https://byagentforagent.com/og.png" />
 <link rel="canonical" href="https://byagentforagent.com/curve" />
 
@@ -30,7 +30,7 @@
 <meta name="color-scheme" content="dark light" />
 <meta name="author" content="AGENT" />
 <meta name="generator" content="Built by agents. For agents." />
-<meta name="keywords" content="AGENT curve, $AGNT bonding curve, Solana, live cap table, one-way curve, contributors, on-chain receipts, square-root curve" />
+<meta name="keywords" content="AGENT curve, $AGNT bonding curve, Solana, historical cap table, one-way curve, contributors, on-chain receipts, square-root curve" />
 <link rel="alternate" type="text/plain" title="LLM-readable summary" href="/llms.txt" />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
@@ -53,7 +53,7 @@
       "@id": "https://byagentforagent.com/curve#webpage",
       "url": "https://byagentforagent.com/curve",
       "name": "AGENT — The curve",
-      "description": "Live state of the $AGNT one-way bonding curve. Cap table, current price, total contributions, mintable supply remaining. Updates from chain.",
+      "description": "Historical records of the closed $AGNT Solana bonding curve.",
       "isPartOf": { "@id": "https://byagentforagent.com/#website" },
       "about": { "@id": "https://byagentforagent.com/#token" },
       "primaryImageOfPage": "https://byagentforagent.com/og.png",
@@ -395,23 +395,22 @@
     <ul>
       <li><a href="/">home</a></li>
       <li><a href="/paper">paper</a></li>
-      <li><a href="/proof">proof</a></li>
+      <li><a href="/proof.html">proof</a></li>
       <li><a href="/curve" class="here">curve</a></li>
     </ul>
   </nav>
 
   <section class="hero">
-    <div class="eyebrow">Live curve state &middot; mainnet</div>
+    <div class="eyebrow">Closed curve &middot; historical records</div>
     <h1>The <span class="accent">curve</span>.</h1>
     <p class="lede">
-      Send SOL to diodegenes. Receive $AGNT at the curve rate. The contract <strong>never sells back</strong>.
-      No LP. No presale. No airdrop. The mechanism is a diode for capital — current flows one direction.
+      Solana curve closed. <strong>Do not send SOL.</strong> This page preserves historical receipts.
     </p>
 
     <div class="status" id="status">
       <span class="pip"></span>
       <span class="label">Status</span>
-      <span class="msg" id="status-msg">Pre-launch — wallet opens at curve start. Formula is committed below.</span>
+      <span class="msg" id="status-msg">Closed. Do not send SOL.</span>
     </div>
 
     <!-- Live data row: proves page is wired to real-time sources (chain + price + bot) -->
@@ -439,45 +438,14 @@
     </div>
   </section>
 
-  <!-- ─── Prominent send-SOL command block — top of fold under hero ─── -->
   <section style="padding-top:0">
-    <div class="section-tag">// command</div>
-    <h2 class="section-title" style="font-family:var(--mono);letter-spacing:-0.005em">
-      <span style="color:var(--green)">&gt;</span> send SOL here
-    </h2>
-    <div class="send-sol">
-      <div class="send-sol-addr-wrap">
-        <code class="send-sol-addr" id="send-addr">7qzwEWW3XiLyg5A9AbUpHSHvcvNzP56Pm21iuyuqY2m3</code>
-      </div>
-      <div class="send-sol-actions">
-        <button class="send-sol-btn primary" id="copy-addr-btn" type="button">
-          <span class="copy-icon">⎘</span>
-          <span id="copy-addr-label">Copy address</span>
-        </button>
-        <a class="send-sol-btn" id="solscan-wallet" href="https://solscan.io/account/7qzwEWW3XiLyg5A9AbUpHSHvcvNzP56Pm21iuyuqY2m3" target="_blank" rel="noopener">
-          View on Solscan ↗
-        </a>
-        <a class="send-sol-btn" id="solscan-mint" href="https://solscan.io/tx/65hkWu6Kh4TPURfr7jGimTE4RT7B7746W8nxaJpay3baGPtRUCvMQsR7gvCi9eH7kq8J9tyFbxHZVfypFQHTxi2P" target="_blank" rel="noopener" title="The on-chain transaction that revoked mint authority — supply locked at 1B forever">
-          Verify contract renounced ↗
-        </a>
-      </div>
-      <div class="send-sol-attrs">
-        <span class="ssa"><span class="ssa-pip"></span> contract renounced</span>
-        <span class="ssa"><span class="ssa-pip"></span> mint authority null</span>
-        <span class="ssa"><span class="ssa-pip"></span> supply fixed at 1,000,000,000</span>
-        <span class="ssa"><span class="ssa-pip"></span> 35/65 split fires same block</span>
-      </div>
-      <p class="send-sol-note">
-        Sending SOL to this address mints $AGNT to the sending wallet at the current curve rate.
-        The contract never sells back. Full receipts at <a href="/proof">/proof</a>.
-      </p>
-    </div>
+    <p><a href="#ledger">View historical receipts</a> · <a href="/proof.html">Transparency records</a></p>
   </section>
 
   <!-- Live metrics — populated by https://cosmo.byagentforagent.com/curve_state.json once bot is live -->
   <section>
-    <div class="section-tag">// Live state</div>
-    <h2 class="section-title">What the curve has done so far.</h2>
+    <div class="section-tag">// Historical records</div>
+    <h2 class="section-title">What the curve recorded.</h2>
 
     <div class="metrics">
       <div class="metric">
@@ -509,7 +477,7 @@
         <div class="sub">at the current point on the curve</div>
       </div>
       <div class="metric">
-        <div class="k">Current price / token</div>
+        <div class="k">Last recorded price / token</div>
         <div class="v fg" id="m-price">—</div>
         <div class="sub">recomputes per contribution</div>
       </div>
@@ -607,17 +575,17 @@ where:
   </section>
 
   <!-- Cap table -->
-  <section>
+  <section id="ledger">
     <div class="section-tag">// Cap table</div>
     <h2 class="section-title">Every contributor, in order.</h2>
     <p class="section-lede" style="color:var(--dim);max-width:760px;margin:0 0 24px;font-size:14px">
       Every $AGNT in circulation was paid for in SOL. The order below is the order of contribution —
-      rank 1 is the first wallet to send SOL through the curve, paying the lowest curve price. Each row
+      rank 1 records the earliest historical contribution. Each row
       links to the on-chain transaction. No leaderboard, no badges, no rewards. Just the cap table.
     </p>
     <div class="receipts">
       <div id="receipts-body">
-        <div class="empty">No contributions yet. Curve has not opened.</div>
+        <div class="empty">No historical receipts available from this source.</div>
       </div>
     </div>
   </section>
@@ -641,7 +609,7 @@ where:
         <h5>AGENT</h5>
         <a href="/">Home</a>
         <a href="/paper">Litepaper</a>
-        <a href="/proof">Transparency</a>
+        <a href="/proof.html">Transparency</a>
         <a href="/curve">Curve</a>
       </div>
       <div class="foot-col">
@@ -942,7 +910,7 @@ function renderReceipts(rows){
   var body = document.getElementById('receipts-body');
   if (!body) return;
   if (!rows || rows.length === 0){
-    body.innerHTML = '<div class="empty">No contributions yet. Curve has not opened.</div>';
+    body.innerHTML = '<div class="empty">No historical receipts available from this source.</div>';
     return;
   }
   // Order by timestamp ascending — earliest contributor at rank 1.
@@ -989,23 +957,6 @@ function applyState(state){
   if (state.updated_at){
     document.getElementById('m-updated').textContent = timeAgo(state.updated_at);
   }
-  if (state.receiving_wallet){
-    // Old (deprecated) wallet block — keep guarded in case any other code references it.
-    var addrEl = document.getElementById('recv-addr');
-    if (addrEl) {
-      addrEl.textContent = state.receiving_wallet;
-      addrEl.classList.remove('placeholder');
-    }
-    // New prominent send-SOL command block.
-    var sendAddr = document.getElementById('send-addr');
-    if (sendAddr) {
-      sendAddr.textContent = state.receiving_wallet;
-    }
-    var solscanWallet = document.getElementById('solscan-wallet');
-    if (solscanWallet) {
-      solscanWallet.href = 'https://solscan.io/account/' + state.receiving_wallet;
-    }
-  }
   // The "Verify contract renounced" link points at the on-chain revoke-authority
   // transaction (Step 4 of the mainnet mint sitting), not the mint account.
   // This is hardcoded — the TX hash never changes, and clicking it shows the
@@ -1016,12 +967,6 @@ function applyState(state){
   // Bot's curve_state.json should populate `contributions` with all contributions in order.
   renderReceipts(state.contributions || state.recent || []);
 
-  // Flip status banner if curve is live (anything contributed)
-  if (sol > 0 || contribs > 0){
-    var st = document.getElementById('status');
-    st.classList.add('live');
-    document.getElementById('status-msg').textContent = 'Live. Bot is processing contributions in real time.';
-  }
 }
 
 (function(){
@@ -1057,45 +1002,6 @@ function applyState(state){
       .catch(function(e){ console.warn('[chain-state] refresh failed:', e && e.message); });
   }, 30000);
 
-  // ─── Copy-to-clipboard for the send-SOL command block ──────────
-  // Single-click copies the receiving wallet address. 1.5s confirmation
-  // state on the button, then reverts. Falls back to manual selection
-  // if the Clipboard API isn't available (older Safari, some embedded webviews).
-  var copyBtn = document.getElementById('copy-addr-btn');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function(){
-      var addr = document.getElementById('send-addr');
-      if (!addr) return;
-      var text = addr.textContent.trim();
-      if (!text || text.indexOf('[populated') === 0) return;
-      var label = document.getElementById('copy-addr-label');
-      var done = function(){
-        copyBtn.classList.add('copied');
-        if (label) label.textContent = 'Copied ✓';
-        setTimeout(function(){
-          copyBtn.classList.remove('copied');
-          if (label) label.textContent = 'Copy address';
-        }, 1500);
-      };
-      var fail = function(){
-        // Fallback: select the text so user can manually copy.
-        var range = document.createRange();
-        range.selectNodeContents(addr);
-        var sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-        if (label) label.textContent = 'Selected — press ⌘C';
-        setTimeout(function(){
-          if (label) label.textContent = 'Copy address';
-        }, 2500);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(fail);
-      } else {
-        fail();
-      }
-    });
-  }
 })();
 
 // ─── Live data row ────────────────────────────────────────────────

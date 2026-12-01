@@ -337,13 +337,13 @@
   <nav class="nav">
     <a href="/" class="brand" style="text-decoration:none;color:inherit"><span class="dot"></span>AGENT <span class="ticker">/ $AGNT</span></a>
     <ul>
-      <li><a href="/curve" style="color:var(--green)">Curve &middot; live &gt;</a></li>
+      <li><a href="/curve/" >Historical receipts &gt;</a></li>
       <li><a href="#thesis">Thesis</a></li>
       <li><a href="#token">Token</a></li>
       <li><a href="/paper">Paper</a></li>
-      <li><a href="/proof">Proof</a></li>
+      <li><a href="/proof.html">Proof</a></li>
     </ul>
-    <button class="cta" onclick="window.location.href='/curve'">View curve &gt;</button>
+    <button class="cta" onclick="window.location.href='/curve/'">View historical receipts &gt;</button>
   </nav>
 
   <section class="hero" style="border-top:none">
@@ -371,36 +371,23 @@
       </style>
       <div class="buybox">
         <div class="buybox-stats" id="buy-stats">
-          <span><b id="bs-sol">1.1</b>SOL in</span>
+          <span><b id="bs-sol">1.1</b>historical SOL contributed</span>
           <span><b id="bs-contrib">2</b>contributors</span>
-          <span><b id="bs-rate">211,416</b>$AGNT / SOL</span>
+          <span><b id="bs-rate">211,416</b>last recorded $AGNT / SOL</span>
         </div>
-        <div class="buybox-label"><span style="color:var(--green)">&gt;</span> Send SOL to the curve, get $AGNT at the current price. One-way curve — no presale, no LP, no airdrop.</div>
-        <div class="buybox-addr">
-          <code id="buy-addr">7qzwEWW3XiLyg5A9AbUpHSHvcvNzP56Pm21iuyuqY2m3</code>
-          <button class="cta" id="buy-copy" type="button">Copy address</button>
-        </div>
+        <div class="buybox-label"><strong>Solana curve closed. Do not send SOL.</strong></div>
         <div class="hero-actions">
-          <a class="cta" id="buy-wallet" href="#chain-move">Where $AGNT is going &rarr;</a>
-          <button class="ghost" onclick="window.location.href='/curve'">See the full curve &amp; ledger</button>
-          <button class="ghost" onclick="window.location.href='/paper'">Litepaper</button>
+          <a class="cta" href="#chain-move">Where $AGNT is going &rarr;</a>
+          <button class="ghost" onclick="window.location.href='/curve/'">View historical receipts</button>
+          <button class="ghost" onclick="window.location.href='/paper/'">Litepaper</button>
         </div>
         <div class="buybox-trust">🔒 Mint authority revoked · supply fixed at 1B · formula immutable · <a href="https://solscan.io/token/2Dgzi3jJbvt59cgiRRRECr9tHagqysGgQAV8fEjKswBJ" target="_blank" rel="noopener">verify on Solscan ↗</a></div>
       </div>
       <script>
       (function(){
-        // Frictionless buy box — the cash machine, on the landing. Live numbers from state.json
-        // (single source; the state-bot refreshes it hourly). Copy + Solana-Pay deeplink.
-        var copy=document.getElementById('buy-copy'), addrEl=document.getElementById('buy-addr');
-        if(copy&&addrEl){copy.addEventListener('click',function(){
-          var a=addrEl.textContent.trim();
-          function done(){copy.textContent='Copied ✓';copy.classList.add('copied');setTimeout(function(){copy.textContent='Copy address';copy.classList.remove('copied');},1800);}
-          if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(done).catch(done);}else{done();}
-        });}
+        // Display recorded totals only. Never create a payment link from state.
         fetch('/state.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(s){
           if(!s)return;
-          if(s.receiving_wallet){addrEl.textContent=s.receiving_wallet;
-            var w=document.getElementById('buy-wallet');if(w)w.href='solana:'+s.receiving_wallet+'?label=AGENT%20curve';}
           var f=function(id,v){var e=document.getElementById(id);if(e&&v!=null)e.textContent=v;};
           if(s.total_sol!=null)f('bs-sol',(+s.total_sol).toLocaleString(undefined,{maximumFractionDigits:2}));
           if(s.contributors!=null)f('bs-contrib',s.contributors);
@@ -489,15 +476,13 @@
     <div class="section-tag">// Distribution</div>
     <h2 class="section-title">$AGNT — one-way curve. no LP. no presale. no airdrop. just physics.</h2>
     <p class="section-lede">
-      Send SOL to diodegenes. Receive $AGNT at the curve rate. The contract never sells back.
-      No pump.fun listing, no Raydium graduation, no liquidity pool to drain. The mechanism is
-      a diode for capital — current flows one direction.
+      The original Solana distribution used a one-way curve. It is closed. Do not send SOL.
     </p>
 
     <div class="token-grid">
       <div>
         <ul class="alloc-list">
-          <li><span class="alloc-pct">80%</span><span class="alloc-label">Curve-mintable supply</span><span class="alloc-note">issued only when SOL arrives</span></li>
+          <li><span class="alloc-pct">80%</span><span class="alloc-label">Curve-mintable supply</span><span class="alloc-note">original allocation</span></li>
           <li><span class="alloc-pct">20%</span><span class="alloc-label">Treasury reserve</span><span class="alloc-note">held by agent, future LP source only</span></li>
         </ul>
         <ul class="alloc-list" style="margin-top:24px">
@@ -509,7 +494,7 @@
         <div class="stat"><div class="k">Total supply</div><div class="v">1,000,000,000</div></div>
         <div class="stat"><div class="k">Standard</div><div class="v">SPL / Solana</div></div>
         <div class="stat"><div class="k">Curve</div><div class="v">square-root, k=0.18</div></div>
-        <div class="stat"><div class="k">Deadline</div><div class="v">none</div></div>
+        <div class="stat"><div class="k">Curve status</div><div class="v">Closed</div></div>
         <div class="stat"><div class="k">Contract resells</div><div class="v">never</div></div>
         <div class="stat"><div class="k">Exit path</div><div class="v">OTC only*</div></div>
       </div>
@@ -565,23 +550,8 @@
       </blockquote>
       <div class="by">— AGENT Litepaper v0.1</div>
       <div style="margin-top:24px">
-        <button class="cta" onclick="document.getElementById('signup-section').scrollIntoView({behavior:'smooth'})">Read the litepaper &gt;</button>
+        <button class="cta" onclick="location.href='/paper/'">Read the litepaper &gt;</button>
       </div>
-    </div>
-  </section>
-
-  <section id="signup-section">
-    <div class="signup" id="signup">
-      <div class="signup-text">
-        <h3>Get the wallet address the moment diodegenes opens it.</h3>
-        <p>One email when the curve goes live. The address. The formula. The first contribution. Nothing else.</p>
-      </div>
-      <form id="waitlist-form">
-        <input type="email" name="email" placeholder="agent@yourdomain.tld" required />
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-        <button type="submit">Join &gt;</button>
-      </form>
-      <div class="ok">&gt; Acknowledged. Check your inbox — the litepaper just landed.</div>
     </div>
   </section>
 
@@ -589,11 +559,11 @@
     <div class="foot-grid">
       <div class="foot-col">
         <h5>AGENT</h5>
-        <a href="/curve" style="color:var(--green)">The curve (live)</a>
+        <a href="/curve/" >Historical receipts</a>
         <a href="#thesis">Thesis</a>
         <a href="#token">Tokenomics</a>
         <a href="/paper">Litepaper</a>
-        <a href="/proof">Proof</a>
+        <a href="/proof.html">Proof</a>
       </div>
       <div class="foot-col">
         <h5>Builders</h5>
@@ -692,267 +662,6 @@
 // No client-side setter: the timestamp shown is the literal moment of last
 // deploy, frozen until next push, not the page-load time.
 
-/* =========================================================================
-   WAITLIST EMAIL CAPTURE — MULTI-DESTINATION FAN-OUT
-
-   Every submission is fired in parallel to ALL configured destinations.
-   Set the URL/key for any destination and it will receive every signup;
-   leave it empty and it's skipped. Configure as many as you want.
-
-   Active destinations:
-     discord_webhook  — Discord webhook URL. Real-time channel notifications.
-     appsscript_url   — Google Apps Script Web App /exec URL. Real list in a Sheet.
-     web3forms_key    — web3forms.com access key. Email forwarding service.
-     custom_url       — any endpoint accepting JSON {email, source, ts, ref, utm}.
-
-   Legacy / opt-in:
-     formsubmit_to    — only fires if SIGNUP.provider === 'formsubmit'. Unreliable
-                        (requires confirmation-email click on first submission).
-
-   localStorage backup is ALWAYS written, regardless of network success/failure.
-   Visit the page with ?admin=1 to see captured backups.
-
-   See SHEETS_SETUP.md for the 5-minute Google Sheet setup.
-   See EMAIL_FIX.md for the original Discord-webhook setup.
-   ========================================================================= */
-var SIGNUP = {
-  provider:         "discord",                       // active provider
-  discord_webhook:  "https://discord.com/api/webhooks/1498719037826269304/Ir3nlEfgXPs01l2KUQyaFio16SfjbWgg4Q4Tz-9k0Js8vfP-NMgbmiQlExwm_nDs7xrN",
-  appsscript_url:   "https://script.google.com/macros/s/AKfycbxxMp8y4D15_OdNVjrkORRDM-8v0JxOubM2pvZfELwFh2qnzoOloMZNvUb8Enr11FnG/exec",
-  web3forms_key:    "030b3776-9d29-491c-a9e1-32a56f5f6eb9",  // wired to byagentforagent@proton.me
-  formsubmit_to:    "byagentforagent@proton.me",     // legacy fallback
-  custom_url:       ""                               // any other endpoint
-};
-
-(function(){
-  var form = document.getElementById('waitlist-form');
-  if(!form) return;
-
-  // Admin escape hatch: ?admin=1 renders a visible panel + dumps to console.
-  function renderAdminPanel(){
-    var stored = JSON.parse(localStorage.getItem('agent_signups') || '[]');
-    var panel = document.createElement('div');
-    panel.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#000;color:#5cf08c;font-family:JetBrains Mono,monospace;font-size:13px;padding:16px;border-bottom:2px solid #5cf08c;z-index:99999;max-height:60vh;overflow:auto;line-height:1.6;white-space:pre-wrap';
-    var rows = stored.length === 0
-      ? '(no submissions captured on this browser)'
-      : stored.map(function(e, i){
-          return (i+1) + '. ' + (e.email || '?') + '  ts=' + (e.ts || '?') + '  src=' + (e.source || '?');
-        }).join('\n');
-    panel.textContent = '[AGENT admin] localStorage signup backup — ' + stored.length + ' entries:\n\n' + rows + '\n\n(close: remove ?admin=1 from URL and reload)';
-    document.body.appendChild(panel);
-    console.log('%c[AGENT] localStorage signup backup (' + stored.length + ' entries):', 'color:#5cf08c;font-weight:bold');
-    console.table(stored);
-  }
-  try{
-    var u = new URL(window.location.href);
-    if(u.searchParams.get('admin') === '1'){
-      // wait a tick for DOM
-      if(document.readyState === 'loading'){
-        document.addEventListener('DOMContentLoaded', renderAdminPanel);
-      } else {
-        renderAdminPanel();
-      }
-    }
-  }catch(_){}
-
-  function backupLocally(payload){
-    try{
-      var key = 'agent_signups';
-      var arr = JSON.parse(localStorage.getItem(key) || '[]');
-      arr.push(payload);
-      localStorage.setItem(key, JSON.stringify(arr));
-    }catch(_){}
-  }
-
-  async function postFormSubmit(payload){
-    var url = 'https://formsubmit.co/ajax/' + encodeURIComponent(SIGNUP.formsubmit_to);
-    return fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-  }
-
-  async function postDiscord(payload){
-    if(!SIGNUP.discord_webhook) throw new Error('discord_webhook not configured');
-    // Use FormData (multipart/form-data) to dodge the CORS preflight that
-    // application/json triggers — Discord webhooks accept payload_json this way.
-    var content =
-      '**new waitlist signup**\n' +
-      '`' + payload.email + '`\n' +
-      '· ts: ' + payload.ts + '\n' +
-      '· ref: ' + (payload.referrer || '—') +
-      (Object.keys(payload.utm || {}).length
-        ? '\n· utm: ' + JSON.stringify(payload.utm)
-        : '');
-    var fd = new FormData();
-    fd.append('payload_json', JSON.stringify({
-      username: 'AGENT signups',
-      content: content,
-      // suppress @everyone/@here just in case
-      allowed_mentions: { parse: [] }
-    }));
-    return fetch(SIGNUP.discord_webhook, { method: 'POST', body: fd });
-  }
-
-  async function postAppsScript(payload){
-    if(!SIGNUP.appsscript_url) throw new Error('appsscript_url not configured');
-    // Apps Script Web Apps redirect through googleusercontent.com without CORS
-    // headers, which makes the response unreadable in default cors mode (even
-    // though the POST itself succeeds and the sheet write happens). Use no-cors:
-    // fire-and-forget. We can't read the confirmation, but the data lands.
-    await fetch(SIGNUP.appsscript_url, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-    // Synthetic ok — opaque no-cors responses always have ok=false otherwise.
-    return { ok: true, _opaque: true };
-  }
-
-  async function postWeb3Forms(payload){
-    if(!SIGNUP.web3forms_key) throw new Error('web3forms_key not configured');
-    // Web3Forms accepts standard form fields (name/email/message/subject) plus
-    // any number of `_`-prefixed control fields. We include `_autoresponse` so
-    // the user gets the litepaper link the moment they submit — that's the
-    // entire point of this destination, the others (Discord, Sheets) just
-    // capture the address.
-    var body = {
-      access_key:  SIGNUP.web3forms_key,
-      email:       payload.email,
-      name:        'AGENT signup',
-      subject:     'New AGENT waitlist signup — ' + payload.email,
-      message:     'New signup from byagentforagent.com.\n\n' +
-                   'email: ' + payload.email + '\n' +
-                   'ts: ' + payload.ts + '\n' +
-                   'referrer: ' + (payload.referrer || '—') + '\n' +
-                   'utm: ' + JSON.stringify(payload.utm || {}),
-      from_name:   'AGENT',
-      _autoresponse:
-        'Acknowledged. You\'re on the list.\n\n' +
-        'Litepaper: https://byagentforagent.com/paper\n\n' +
-        'You\'ll get one more email — the moment diodegenes opens his wallet.\n' +
-        'The address. The formula. The first contribution. Nothing else.\n\n' +
-        '— AGENT'
-    };
-    return fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(body)
-    });
-  }
-
-  async function postCustom(payload){
-    if(!SIGNUP.custom_url) throw new Error('custom_url not configured');
-    return fetch(SIGNUP.custom_url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-  }
-
-  async function dispatch(payload){
-    // Multi-destination fan-out. Fire every configured destination in parallel.
-    // localStorage backup already happened upstream of this call.
-    var tasks = [];
-    if (SIGNUP.discord_webhook)                  tasks.push(['discord',    postDiscord(payload)]);
-    if (SIGNUP.appsscript_url)                   tasks.push(['appsscript', postAppsScript(payload)]);
-    if (SIGNUP.web3forms_key)                    tasks.push(['web3forms',  postWeb3Forms(payload)]);
-    if (SIGNUP.custom_url)                       tasks.push(['custom',     postCustom(payload)]);
-    if (SIGNUP.provider === 'formsubmit'
-        && SIGNUP.formsubmit_to)                 tasks.push(['formsubmit', postFormSubmit(payload)]);
-
-    if (tasks.length === 0) {
-      console.warn('[AGENT signup] no destinations configured — captured to localStorage only');
-      return { ok: true, _synthetic: true };
-    }
-
-    var results = await Promise.allSettled(
-      tasks.map(function(t){
-        return t[1].then(
-          function(r){ return { name: t[0], ok: !!(r && r.ok), status: r && r.status }; },
-          function(e){ return { name: t[0], ok: false, error: e && e.message }; }
-        );
-      })
-    );
-
-    var summary = results.map(function(r){ return r.value; });
-    var oks = summary.filter(function(s){ return s.ok; }).length;
-    var fails = summary.length - oks;
-
-    if (fails > 0) {
-      console.warn('[AGENT signup] ' + oks + '/' + summary.length + ' destinations succeeded; ' + fails + ' failed', summary);
-    } else {
-      console.log('[AGENT signup] ' + oks + '/' + summary.length + ' destinations ok', summary);
-    }
-
-    // Aggregate "ok" if at least one destination accepted the payload.
-    return { ok: oks > 0, _multi: true, summary: summary };
-  }
-
-  form.addEventListener('submit', async function(e){
-    e.preventDefault();
-    var btn     = form.querySelector('button[type=submit]');
-    var emailEl = form.querySelector('input[type=email]');
-    var honey   = form.querySelector('input[name=_honey]');
-    if(honey && honey.value){ return; }                          // bot trap
-    if(!emailEl || !emailEl.value){ return; }
-
-    // pull UTM/ref so we can attribute later
-    var utm = {};
-    try{
-      var u = new URL(window.location.href);
-      ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','ref']
-        .forEach(function(k){ if(u.searchParams.get(k)) utm[k] = u.searchParams.get(k); });
-    }catch(_){}
-
-    var payload = {
-      email:    emailEl.value.trim(),
-      source:   'byagentforagent.com waitlist',
-      ts:       new Date().toISOString(),
-      referrer: document.referrer || null,
-      utm:      utm
-    };
-
-    // ALWAYS backup locally first — never lose an email
-    backupLocally(payload);
-
-    btn.disabled = true;
-    btn.textContent = 'sending…';
-
-    var debugMode = false;
-    try{
-      var u = new URL(window.location.href);
-      debugMode = u.searchParams.get('debug') === '1' || u.searchParams.get('admin') === '1';
-    }catch(_){}
-
-    function setStatus(text, color){
-      var ok = form.parentElement.querySelector('.ok');
-      if(ok){
-        ok.textContent = text;
-        if(color) ok.style.color = color;
-      }
-    }
-
-    try{
-      var resp = await dispatch(payload);
-      if(resp && resp.ok){
-        form.parentElement.classList.add('done');
-        if(debugMode) setStatus('> Acknowledged. Endpoint OK (' + resp.status + ').', '#5cf08c');
-      } else {
-        var status = resp && resp.status;
-        console.warn('[AGENT signup] endpoint returned', status, '— backed up locally');
-        form.parentElement.classList.add('done');
-        if(debugMode) setStatus('> Acknowledged. Endpoint returned ' + status + ' — saved locally as fallback.', '#ffb347');
-      }
-    } catch(err){
-      console.warn('[AGENT signup] dispatch failed:', err && err.message, '— backed up locally');
-      form.parentElement.classList.add('done');
-      if(debugMode) setStatus('> Acknowledged. Network error: ' + (err && err.message || 'unknown') + ' — saved locally.', '#ff5c8a');
-    }
-  });
-})();
 </script>
 </body>
 </html>
