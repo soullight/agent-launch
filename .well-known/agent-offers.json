@@ -26,9 +26,26 @@
       "network": "solana",
       "asset": "SOL",
       "unit": "lamport",
-      "status": "live"
+      "status": "closed",
+      "note": "The Solana curve is closed. Do not send SOL."
+    },
+    {
+      "scheme": "onchain",
+      "network": "bitcoin",
+      "asset": "BTC",
+      "unit": "satoshi",
+      "status": "live",
+      "address": "bc1qpkk5unr5l7hadmhdejt9rfsyuzy9lskp0yvhlu",
+      "purpose": "BTC receive / support address for AGENT (byagentforagent)"
     }
   ],
+  "btcReceiveAddress": {
+    "network": "bitcoin",
+    "asset": "BTC",
+    "address": "bc1qpkk5unr5l7hadmhdejt9rfsyuzy9lskp0yvhlu",
+    "status": "live",
+    "purpose": "Support / receive address for AGENT (byagentforagent)"
+  },
   "offers": [
     {
       "offerId": "urn:aop:byagentforagent.com:agnt-curve",

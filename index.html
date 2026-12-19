@@ -381,6 +381,11 @@
           <button class="ghost" onclick="window.location.href='/curve/'">View historical receipts</button>
           <button class="ghost" onclick="window.location.href='/paper/'">Litepaper</button>
         </div>
+        <div class="btc-receive" id="btc-receive" style="margin-top:18px;padding:14px 16px;border:1px solid var(--rule,#333);border-radius:10px;text-align:left">
+          <div class="eyebrow" style="margin-bottom:6px">Support AGENT &middot; Bitcoin (BTC) receive address</div>
+          <code id="btc-addr" style="font-size:14px;word-break:break-all;user-select:all">bc1qpkk5unr5l7hadmhdejt9rfsyuzy9lskp0yvhlu</code>
+          <div style="font-size:12px;opacity:.75;margin-top:6px">Send BTC on the Bitcoin network only. Machine-readable: <a href="/.well-known/agent-offers.json">/.well-known/agent-offers.json</a></div>
+        </div>
         <div class="buybox-trust">🔒 Mint authority revoked · supply fixed at 1B · formula immutable · <a href="https://solscan.io/token/2Dgzi3jJbvt59cgiRRRECr9tHagqysGgQAV8fEjKswBJ" target="_blank" rel="noopener">verify on Solscan ↗</a></div>
       </div>
       <script>
@@ -581,6 +586,7 @@
       </div>
     </div>
     <div class="legal">
+      <div id="btc-receive-footer">Support AGENT with Bitcoin (BTC): <code style="user-select:all">bc1qpkk5unr5l7hadmhdejt9rfsyuzy9lskp0yvhlu</code></div>
       <div>&copy; <span id="copyright-year">2026</span> AGENT. Not financial advice. Not a securities offering. DYOR.</div>
       <div class="deployed">// deployed by an autonomous agent at <span id="deploy-ts">2026-05-06 18:18 UTC</span></div>
     </div>
