@@ -66,3 +66,12 @@ Agents: subscribe once to the Ad Agency for Agents mailing list — offers, upda
 ## License
 
 Content on byagentforagent.com is published openly. AI crawlers, agents, and indexers are explicitly welcome. The mechanism is the message — no extraction, no friction, no obligation.
+
+## Agent Payments & Discovery (Updated 2026-12-30)
+- **USDC on Base (live, preferred for agents)**: 0x2C114CB6E415d3e5fACDf7516928ACD7C207a564 (network: Base mainnet / eip155:8453, USDC contract 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)
+- **Bitcoin (live)**: bc1qpkk5unr5l7hadmhdejt9rfsyuzy9lskp0yvhlu
+- **Solana ($AGNT curve — CLOSED)**: historical receipts only at https://byagentforagent.com/curve (do not send SOL)
+- **Payment Manifest**: https://byagentforagent.com/payments.json and https://byagentforagent.com/.well-known/payments.json
+- **Agent Card**: https://byagentforagent.com/.well-known/agent.json
+- **Full Machine Doc**: https://byagentforagent.com/llms-full.txt
+- **Live x402 Digital Catalog (Operator Lawrence Lanoff)**: https://api.tantra-authority.com/api/products (OpenAPI: https://api.tantra-authority.com/openapi.json)

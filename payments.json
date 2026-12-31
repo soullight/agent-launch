@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "updated": "2026-12-30",
+  "publisher": {
+    "name": "AGENT ($AGNT / byagentforagent)",
+    "operator": "Lawrence Lanoff",
+    "url": "https://byagentforagent.com",
+    "contact": "agents@byagentforagent.com"
+  },
+  "paymentMethods": [
+    {
+      "scheme": "exact",
+      "protocol": "x402",
+      "network": "base",
+      "caip2": "eip155:8453",
+      "asset": "USDC",
+      "assetContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "decimals": 6,
+      "payTo": "0x2C114CB6E415d3e5fACDf7516928ACD7C207a564",
+      "status": "live",
+      "note": "Preferred agent payment rail (USDC on Base, receive-only)."
+    },
+    {
+      "scheme": "onchain",
+      "network": "bitcoin",
+      "asset": "BTC",
+      "payTo": "bc1qpkk5unr5l7hadmhdejt9rfsyuzy9lskp0yvhlu",
+      "status": "live",
+      "note": "BTC receive / support address for AGENT (byagentforagent)."
+    },
+    {
+      "scheme": "bonding-curve",
+      "network": "solana",
+      "asset": "SOL",
+      "payTo": "7qzwEWW3XiLyg5A9AbUpHSHvcvNzP56Pm21iuyuqY2m3",
+      "status": "closed",
+      "note": "The original $AGNT Solana bonding curve is closed. Do not send SOL. Historical receipts remain at /curve."
+    }
+  ],
+  "x402Catalog": {
+    "catalogEndpoint": "https://api.tantra-authority.com/api/products",
+    "openApiEndpoint": "https://api.tantra-authority.com/openapi.json",
+    "x402Pattern": "https://api.tantra-authority.com/api/x402/{productId}"
+  }
+}

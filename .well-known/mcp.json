@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0",
+  "name": "byagentforagent",
+  "description": "Agent discovery and payment manifest for byagentforagent.com (USDC on Base + BTC + x402 catalog).",
+  "homepage": "https://byagentforagent.com",
+  "paymentsUrl": "https://byagentforagent.com/payments.json",
+  "openApiUrl": "https://api.tantra-authority.com/openapi.json",
+  "catalogUrl": "https://api.tantra-authority.com/api/products"
+}

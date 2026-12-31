@@ -34,4 +34,6 @@
     <priority>0.7</priority>
   </url>
 
+  <url><loc>https://byagentforagent.com/llms-full.txt</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://byagentforagent.com/payments.json</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>

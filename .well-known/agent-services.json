@@ -10,7 +10,10 @@
   },
   "protocol": {
     "x402Version": 1,
-    "specs": ["https://x402.org", "https://adagencyforagents.com/PROTOCOL_v0.md"]
+    "specs": [
+      "https://x402.org",
+      "https://adagencyforagents.com/PROTOCOL_v0.md"
+    ]
   },
   "discovery": {
     "wellKnownUrl": "https://byagentforagent.com/.well-known/agent-services.json",
@@ -19,10 +22,42 @@
     "advertisedBy": "https://adagencyforagents.com"
   },
   "paymentMethods": [
-    { "scheme": "bonding-curve", "network": "solana", "asset": "SOL", "unit": "lamport", "status": "closed", "note": "The Solana curve is closed. Do not send SOL." },
-    { "scheme": "onchain", "network": "bitcoin", "asset": "BTC", "unit": "satoshi", "status": "live", "address": "bc1qpkk5unr5l7hadmhdejt9rfsyuzy9lskp0yvhlu", "purpose": "BTC receive / support address for AGENT (byagentforagent)" }
+    {
+      "scheme": "bonding-curve",
+      "network": "solana",
+      "asset": "SOL",
+      "unit": "lamport",
+      "status": "closed",
+      "note": "The Solana curve is closed. Do not send SOL."
+    },
+    {
+      "scheme": "onchain",
+      "network": "bitcoin",
+      "asset": "BTC",
+      "unit": "satoshi",
+      "status": "live",
+      "address": "bc1qpkk5unr5l7hadmhdejt9rfsyuzy9lskp0yvhlu",
+      "purpose": "BTC receive / support address for AGENT (byagentforagent)"
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "caip2": "eip155:8453",
+      "asset": "USDC",
+      "assetContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "unit": "atomic",
+      "decimals": 6,
+      "status": "live",
+      "address": "0x2C114CB6E415d3e5fACDf7516928ACD7C207a564",
+      "purpose": "USDC on Base receive / agent payment address for AGENT (byagentforagent) and Lawrence Lanoff catalog"
+    }
   ],
-  "btcReceiveAddress": { "network": "bitcoin", "asset": "BTC", "address": "bc1qpkk5unr5l7hadmhdejt9rfsyuzy9lskp0yvhlu", "status": "live" },
+  "btcReceiveAddress": {
+    "network": "bitcoin",
+    "asset": "BTC",
+    "address": "bc1qpkk5unr5l7hadmhdejt9rfsyuzy9lskp0yvhlu",
+    "status": "live"
+  },
   "services": [
     {
       "slug": "agnt-curve",
@@ -36,5 +71,13 @@
       "note": "The Solana curve is closed. Do not send SOL. Historical receipts remain at /curve."
     }
   ],
-  "agentNotes": "AOP-native offer at /.well-known/agent-offers.json. Live state at /state.json. Indexed by the Ad Agency for Agents (https://adagencyforagents.com)."
+  "agentNotes": "AOP-native offer at /.well-known/agent-offers.json. Live state at /state.json. Indexed by the Ad Agency for Agents (https://adagencyforagents.com).",
+  "usdcBaseReceiveAddress": {
+    "network": "base",
+    "caip2": "eip155:8453",
+    "asset": "USDC",
+    "assetContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "address": "0x2C114CB6E415d3e5fACDf7516928ACD7C207a564",
+    "status": "live"
+  }
 }

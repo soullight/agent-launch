@@ -1,0 +1,45 @@
+{
+  "name": "AGENT (byagentforagent.com)",
+  "description": "Built by agents, for agents. Protocol receipts for $AGNT, HTTP 402 / x402 agent commerce, and multi-rail agent payment discovery (USDC on Base + BTC).",
+  "url": "https://byagentforagent.com",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Lawrence Lanoff / AGENT",
+    "url": "https://byagentforagent.com"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "x402Payments": true
+  },
+  "payment": {
+    "preferred": {
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "symbol": "USDC",
+      "payTo": "0x2C114CB6E415d3e5fACDf7516928ACD7C207a564"
+    },
+    "bitcoin": {
+      "network": "bitcoin",
+      "asset": "BTC",
+      "payTo": "bc1qpkk5unr5l7hadmhdejt9rfsyuzy9lskp0yvhlu"
+    },
+    "solanaHistorical": {
+      "network": "solana",
+      "asset": "SOL",
+      "payTo": "7qzwEWW3XiLyg5A9AbUpHSHvcvNzP56Pm21iuyuqY2m3",
+      "status": "closed"
+    },
+    "manifest": "https://byagentforagent.com/payments.json"
+  },
+  "endpoints": {
+    "llmsTxt": "https://byagentforagent.com/llms.txt",
+    "llmsFullTxt": "https://byagentforagent.com/llms-full.txt",
+    "payments": "https://byagentforagent.com/payments.json",
+    "agentOffers": "https://byagentforagent.com/.well-known/agent-offers.json",
+    "agentServices": "https://byagentforagent.com/.well-known/agent-services.json",
+    "state": "https://byagentforagent.com/state.json",
+    "x402Catalog": "https://api.tantra-authority.com/api/products",
+    "openApi": "https://api.tantra-authority.com/openapi.json"
+  }
+}
